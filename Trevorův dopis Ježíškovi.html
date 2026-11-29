@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trevorův dopis Ježíškovi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: hravý, něžný, trochu dojemný – dopis psaný tlapkou
+   IDEA: vánoční dopis za oknem, Trevor v čepici ho drží v tlamě
+   PICTURE: velký pes v santovské čepici v zasněženém okně
+   COLOUR and TYPE: hluboká jedlová zeleň, sněhová bílá, vánoční červená; Fraunces + Caveat (rukopis)
+   LAYOUT: scéna nahoře, pod ní papírový dopis se seznamem přání k odškrtávání */
+:root{color-scheme:light dark;
+ --bg:light-dark(#163d2e,#0c241b);--bg2:light-dark(#1d4d3a,#123426);
+ --paper:light-dark(#fffdf7,#f4efe2);--pink:#c8102e;--gold:#f2c14e;
+ --ink:#2a2220;--snow:#ffffff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--snow);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.hero{position:relative;padding:clamp(28px,4vw,56px) max(5vw,16px) 0;text-align:center;overflow:hidden}
+h1{font:800 clamp(34px,6vw,54px)/1.05 Fraunces,Georgia,serif;margin:0 0 8px;text-wrap:balance}
+.sub{font:700 clamp(22px,3vw,28px)/1.2 Caveat,cursive;color:var(--gold);margin:0 0 18px}
+.scene{max-width:620px;margin:0 auto;aspect-ratio:6/5}
+.scene svg{width:100%;height:100%;display:block}
+#snow{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:5}
+.letter-wrap{background:var(--bg2);padding:0 max(5vw,16px) clamp(40px,6vw,72px);position:relative}
+.letter{max-width:720px;margin:-30px auto 0;background:var(--paper);color:var(--ink);border-radius:6px;
+ padding:clamp(24px,5vw,56px);box-shadow:0 20px 50px rgba(0,0,0,.35);position:relative;
+ background-image:repeating-linear-gradient(transparent 0 37px,rgba(200,16,46,.13) 37px 38px)}
+.letter::before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;transform:translateX(-50%) rotate(-2deg);background:rgba(242,193,78,.75);border-radius:2px}
+.hand{font:500 clamp(23px,3.2vw,27px)/38px Caveat,cursive}
+.hand p{margin:0 0 38px}
+h2{font:700 32px/38px Caveat,cursive;color:var(--pink);margin:0}
+ul{list-style:none;padding:0;margin:8px 0 38px;display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+li{position:relative;border-radius:14px;background:
+ repeating-linear-gradient(135deg,rgba(200,16,46,.07) 0 12px,transparent 12px 24px),#fff;
+ box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(200,16,46,.55),0 6px 14px rgba(0,0,0,.08);transition:transform .2s}
+li:nth-child(even){background:repeating-linear-gradient(135deg,rgba(30,90,58,.08) 0 12px,transparent 12px 24px),#fff;
+ box-shadow:0 0 0 2px #fff,0 0 0 4px rgba(30,90,58,.6),0 6px 14px rgba(0,0,0,.08)}
+li:nth-child(odd){transform:rotate(-.6deg)}li:nth-child(even){transform:rotate(.6deg)}
+li:hover{transform:rotate(0) translateY(-2px)}
+li::after{content:"";position:absolute;top:-9px;right:18px;width:26px;height:18px;
+ background:radial-gradient(circle at 30% 50%,transparent 4px,var(--gold) 5px 9px,transparent 10px),radial-gradient(circle at 70% 50%,transparent 4px,var(--gold) 5px 9px,transparent 10px)}
+li:has(input:checked){opacity:.72}
+li label{display:flex;gap:14px;align-items:flex-start;cursor:pointer;min-height:44px;padding:14px 16px 10px;border-radius:14px;line-height:32px}
+@media(prefers-reduced-motion:reduce){li{transition:none}}
+li input{appearance:none;flex:none;width:30px;height:30px;margin-top:4px;border:2.5px solid var(--pink);border-radius:50%;background:#fff;cursor:pointer;display:grid;place-items:center}
+li input:checked{background:var(--pink)}
+li input:checked::after{content:"";width:14px;height:14px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cg fill='%23fff'%3E%3Cellipse cx='10' cy='13' rx='5' ry='4.5'/%3E%3Ccircle cx='4' cy='7' r='2.2'/%3E%3Ccircle cx='8' cy='4' r='2.2'/%3E%3Ccircle cx='12' cy='4' r='2.2'/%3E%3Ccircle cx='16' cy='7' r='2.2'/%3E%3C/g%3E%3C/svg%3E")}
+li input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+li .t b{font-weight:700}
+li .t small{display:block;font:400 15px/1.4 Nunito,sans-serif;color:#6b5f58;margin:-2px 0 8px}
+li input:checked + .t b{text-decoration:line-through;text-decoration-color:var(--pink);text-decoration-thickness:2px}
+.count{font:700 17px/1.4 Nunito,sans-serif;color:var(--pink);margin:0 0 30px}
+.sign{text-align:right}
+.paw{display:inline-block;width:46px;vertical-align:middle;transform:rotate(-14deg)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:28px}
+button{font:700 16px Nunito,sans-serif;min-height:44px;padding:0 22px;border-radius:999px;border:0;background:var(--pink);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--snow);border:2px solid rgba(255,255,255,.5)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.toast{text-align:center;font:700 24px Caveat,cursive;color:var(--gold);min-height:34px;margin-top:14px}
+footer{text-align:center;padding:22px 16px 30px;font-size:14px;color:rgba(255,255,255,.65);background:var(--bg2)}
+.wag{transform-origin:450px 400px;animation:wag 1.1s ease-in-out infinite}
+@keyframes wag{50%{transform:rotate(-14deg)}}
+@media(prefers-reduced-motion:reduce){.wag{animation:none}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header class="hero">
+  <h1>Milý Ježíšku,<br>tady Trevor!</h1>
+  <p class="sub">…a letos jsem byl (skoro) hodný pes</p>
+  <div class="scene">
+  <svg viewBox="0 0 600 500" role="img" aria-label="Hnědobílý chlupatý pejsek Trevor s dlouhýma ušima ve vánoční čepici a svetříku sedí u okna, venku sněží">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f2a4a"/><stop offset="1" stop-color="#2d5a86"/></linearGradient>
+      <linearGradient id="fur" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a97a63"/><stop offset=".6" stop-color="#85563f"/><stop offset="1" stop-color="#6a4434"/></linearGradient>
+      <linearGradient id="ear" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6e4634"/><stop offset="1" stop-color="#3f281d"/></linearGradient>
+      <linearGradient id="sweat" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d81f3a"/><stop offset="1" stop-color="#9c0c22"/></linearGradient>
+      <pattern id="flakes" width="34" height="30" patternUnits="userSpaceOnUse"><path d="M17 8v14M10 11l14 8M24 11l-14 8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></pattern>
+      <linearGradient id="hat" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3243f"/><stop offset="1" stop-color="#9c0c22"/></linearGradient>
+      <radialGradient id="glow" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffe7a3" stop-opacity=".55"/><stop offset="1" stop-color="#ffe7a3" stop-opacity="0"/></radialGradient>
+    </defs>
+    <!-- okno -->
+    <rect x="40" y="20" width="520" height="380" rx="18" fill="#5b3a22"/>
+    <rect x="58" y="38" width="484" height="344" rx="8" fill="url(#sky)"/>
+    <circle cx="460" cy="95" r="34" fill="#fff6d6"/>
+    <path d="M58 300 Q180 250 300 290 T542 270 V382 H58Z" fill="#e8f1fa"/>
+    <g fill="#16492f">
+      <path d="M120 300 l-34 0 34 -70 34 70z"/><path d="M120 258 l-26 0 26 -54 26 54z"/>
+      <path d="M200 296 l-24 0 24 -50 24 50z"/>
+      <path d="M500 286 l-30 0 30 -62 30 62z"/>
+    </g>
+    <g fill="#fff" opacity=".9"><circle cx="90" cy="80" r="3"/><circle cx="160" cy="130" r="2.5"/><circle cx="250" cy="70" r="3"/><circle cx="380" cy="150" r="2"/><circle cx="520" cy="190" r="3"/><circle cx="330" cy="100" r="2.5"/></g>
+    <rect x="292" y="38" width="16" height="344" fill="#5b3a22"/>
+    <rect x="58" y="202" width="484" height="14" fill="#5b3a22"/>
+    <rect x="20" y="392" width="560" height="26" rx="6" fill="#7a4d2c"/>
+    <ellipse cx="300" cy="300" rx="260" ry="200" fill="url(#glow)"/>
+    <!-- girlanda -->
+    <path d="M40 30 Q170 90 300 34 T560 30" fill="none" stroke="#1e5a3a" stroke-width="10" stroke-linecap="round"/>
+    <g><circle cx="110" cy="58" r="8" fill="#f2c14e"/><circle cx="200" cy="66" r="8" fill="#e3243f"/><circle cx="400" cy="66" r="8" fill="#f2c14e"/><circle cx="490" cy="58" r="8" fill="#e3243f"/></g>
+    <!-- ocas: chlupatý chochol s bílou špičkou -->
+    <g class="wag">
+      <path d="M455 410 C500 395 540 360 530 315 C525 290 500 280 488 296 C505 305 505 335 480 360 C465 375 450 385 440 392Z" fill="#7a4e3b"/>
+      <path d="M530 315 C525 290 500 280 488 296 C496 300 500 312 498 322 C512 326 524 324 530 315Z" fill="#f4ede6"/>
+      <g stroke="#5e3b2c" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M470 385 q20 -15 30 -40"/><path d="M488 370 q18 -18 22 -42"/></g>
+    </g>
+    <!-- tělo ve vánočním svetříku -->
+    <ellipse cx="320" cy="430" rx="150" ry="95" fill="url(#sweat)"/>
+    <ellipse cx="320" cy="430" rx="150" ry="95" fill="url(#flakes)" opacity=".55"/>
+    <path d="M178 420 l16 -14 16 14 16 -14 16 14 16 -14 16 14 16 -14 16 14 16 -14 16 14 16 -14 16 14 16 -14 16 14 16 -14 16 14 16 -14 6 6 v16 l-6 -6 -16 14 -16 -14 -16 14 -16 -14 -16 14 -16 -14 -16 14 -16 -14 -16 14 -16 -14 -16 14 -16 -14 -16 14 -16 -14 -16 14 -16 -14 -16 14 -16 -14 z" fill="#fff" opacity=".9"/>
+    <!-- bílá náprsenka -->
+    <path d="M232 345 Q300 330 368 345 Q370 380 300 392 Q230 380 232 345Z" fill="#f4ede6"/>
+    <g stroke="#ddd2c8" stroke-width="2.5" fill="none" stroke-linecap="round"><path d="M262 360 q6 12 2 24"/><path d="M300 365 q4 12 0 24"/><path d="M338 360 q-6 12 -2 24"/></g>
+    <path d="M222 372 Q300 410 378 372 L382 392 Q300 432 218 392Z" fill="#1e5a3a"/>
+    <g stroke="#2f7a52" stroke-width="3"><path d="M240 384v14M260 392v14M280 397v14M300 399v14M320 397v14M340 392v14M360 384v14"/></g>
+    <!-- dlouhé chlupaté uši -->
+    <path d="M214 212 C172 236 160 318 172 378 q10 12 19 0 q9 14 19 0 q9 12 18 -3 C236 318 246 262 242 226Z" fill="url(#ear)"/>
+    <path d="M386 212 C428 236 440 318 428 378 q-10 12 -19 0 q-9 14 -19 0 q-9 12 -18 -3 C364 318 354 262 358 226Z" fill="url(#ear)"/>
+    <g stroke="#8a5c45" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7">
+      <path d="M196 250 q-10 50 -6 110"/><path d="M214 246 q-6 60 0 118"/><path d="M404 250 q10 50 6 110"/><path d="M386 246 q6 60 0 118"/>
+    </g>
+    <!-- hlava -->
+    <ellipse cx="300" cy="268" rx="108" ry="98" fill="url(#fur)"/>
+    <!-- tmavší okolí očí -->
+    <ellipse cx="256" cy="252" rx="30" ry="24" fill="#5e3b2c" opacity=".55"/><ellipse cx="344" cy="252" rx="30" ry="24" fill="#5e3b2c" opacity=".55"/>
+    <!-- bílá lysinka přes čelo -->
+    <path d="M280 205 Q300 198 320 205 Q314 236 308 262 Q300 268 292 262 Q286 236 280 205Z" fill="#f4ede6"/>
+    <!-- bílý vousatý čumák -->
+    <path d="M238 306 C240 270 270 262 300 266 C330 262 360 270 362 306 C364 330 352 350 338 358 q-6 8 -14 4 q-8 10 -16 4 q-8 8 -16 0 q-8 6 -14 -4 q-8 4 -14 -4 C246 350 236 330 238 306Z" fill="#f4ede6"/>
+    <g stroke="#cbbcae" stroke-width="2" fill="none" stroke-linecap="round"><path d="M262 312 q-10 10 -14 24"/><path d="M338 312 q10 10 14 24"/><path d="M280 330 q-4 10 -4 20"/><path d="M320 330 q4 10 4 20"/></g>
+    <ellipse cx="300" cy="294" rx="20" ry="15" fill="#1d1410"/>
+    <ellipse cx="294" cy="289" rx="6" ry="3.5" fill="#fff" opacity=".7"/>
+    <path d="M300 309 v10 M300 319 q-13 11 -24 2 M300 319 q13 11 24 2" fill="none" stroke="#5a4a42" stroke-width="3.5" stroke-linecap="round"/>
+    <circle cx="258" cy="252" r="14" fill="#1d1410"/><circle cx="342" cy="252" r="14" fill="#1d1410"/>
+    <circle cx="262" cy="247" r="5" fill="#fff"/><circle cx="346" cy="247" r="5" fill="#fff"/>
+    <!-- ofinka přes oči -->
+    <g stroke="#a97a63" stroke-width="3" fill="none" stroke-linecap="round">
+      <path d="M236 222 q8 14 6 30"/><path d="M248 218 q10 12 10 26"/><path d="M364 222 q-8 14 -6 30"/><path d="M352 218 q-10 12 -10 26"/>
+    </g>
+    <!-- čepice -->
+    <path d="M196 200 Q250 70 360 96 Q420 112 452 168 L410 188 Q370 150 340 160 Q390 180 404 200Z" fill="url(#hat)"/>
+    <rect x="186" y="186" width="228" height="34" rx="17" fill="#fff"/>
+    <rect x="186" y="186" width="228" height="12" rx="6" fill="#e9eef3"/>
+    <circle cx="456" cy="176" r="22" fill="#fff"/>
+    <!-- dopis v tlapkách -->
+    <g transform="rotate(-6 300 430)">
+      <rect x="236" y="400" width="130" height="80" rx="4" fill="#fffdf7" stroke="#e6dccb" stroke-width="2"/>
+      <path d="M236 402 L301 446 L366 402" fill="none" stroke="#d8ccb6" stroke-width="2"/>
+      <circle cx="301" cy="446" r="10" fill="#c8102e"/>
+    </g>
+    <!-- bílé chlupaté tlapky -->
+    <g fill="#f4ede6"><path d="M206 470 q2 -24 34 -24 q32 0 34 24 q-4 12 -12 6 q-6 10 -14 2 q-8 10 -16 0 q-8 8 -14 0 q-10 4 -12 -8Z"/><path d="M328 470 q2 -24 34 -24 q32 0 34 24 q-4 12 -12 6 q-6 10 -14 2 q-8 10 -16 0 q-8 8 -14 0 q-10 4 -12 -8Z"/></g>
+  </svg>
+  </div>
+</header>
+
+<section class="letter-wrap">
+  <article class="letter">
+    <div class="hand">
+      <p>Milý Ježíšku,</p>
+      <p>píšu Ti tlapkou, tak promiň, jestli to bude trochu rozmazané. Celý rok jsem hlídal dům, vítal všechny u dveří a jen třikrát jsem ukradl ponožku. Proto bych Tě moc prosil o tyhle věci:</p>
+      <h2>Moje přání</h2>
+      <ul id="wishes"></ul>
+      <p class="count" id="count"></p>
+      <p>Slibuju, že pod stromeček nebudu čůrat a ozdoby nechám viset (většinu). Ještě mám jedno tajné přání – aby moje rodina byla pořád se mnou.</p>
+      <p class="sign">Tvůj hafající Trevor
+        <svg class="paw" viewBox="0 0 20 20" aria-label="otisk tlapky"><g fill="#8a5426"><ellipse cx="10" cy="13" rx="5" ry="4.5"/><circle cx="4" cy="7" r="2.2"/><circle cx="8" cy="4" r="2.2"/><circle cx="12" cy="4" r="2.2"/><circle cx="16" cy="7" r="2.2"/></g></svg>
+      </p>
+    </div>
+  </article>
+  <div class="btns">
+    <button id="send" type="button">Poslat dopis Ježíškovi</button>
+    <button id="woof" type="button" class="ghost">Haf!</button>
+  </div>
+  <p class="toast" id="toast" aria-live="polite"></p>
+</section>
+<footer>Ježíšek si přání odškrtává sám – klikni na kolečko u dárku, který už je zabalený.</footer>
+
+<script>
+{
+const wishes=[
+ ["Vánoční psí čepici","Červenou santovskou, s bambulí a gumičkou pod bradu, ať mi drží i při běhání."],
+ ["Pískací hračku","Nejlíp ve tvaru vánočky nebo kapra. Ta stará už nepíská, protože jsem ji „opravil“."],
+ ["Sušené dobroty","Kuřecí proužky, hovězí žvýkačku a pár psích perníčků bez cukru."],
+ ["Voucher na spaní v posteli","Platnost neomezená, nepřenosný, nelze vrátit. Polštář u hlavy je odteď můj."],
+ ["Měkký létací disk","Látkový frisbee, co nebolí do zubů a dá se chytat ve sněhu i přistávat na něj čumákem."],
+ ["Dlouhou procházku na Štědrý den","Ideálně sněhem, s očucháním všech stromů v okolí."],
+ ["Spoustu drbání na bříšku","Tohle si přeju nejvíc. Klidně každý den."]
+];
+const ul=document.getElementById('wishes'),cnt=document.getElementById('count');
+let saved=[];try{saved=JSON.parse(localStorage.getItem('trevor-wishes')||'[]')}catch(e){}
+ul.innerHTML=wishes.map((w,i)=>`<li><label><input type="checkbox" id="w${i}" ${saved.includes(i)?'checked':''}><span class="t"><b>${w[0]}</b><small>${w[1]}</small></span></label></li>`).join('');
+const upd=()=>{const on=[...ul.querySelectorAll('input')].map((c,i)=>c.checked?i:-1).filter(i=>i>=0);
+ cnt.textContent=on.length===wishes.length?'Ježíšek splnil všechno! Trevor vrtí ocasem jako vrtule.':`Zabaleno: ${on.length} z ${wishes.length} přání`;
+ try{localStorage.setItem('trevor-wishes',JSON.stringify(on))}catch(e){}};
+ul.addEventListener('change',upd);upd();
+
+const toast=document.getElementById('toast');
+const say=t=>{toast.textContent=t};
+document.getElementById('send').addEventListener('click',()=>{say('Dopis letí k Ježíškovi… tlapky zkřížené!');burst=220});
+const barks=['Haf!','Haf haf!','Vrrr… haf!','Hafík!','*vrtí ocasem*'];
+document.getElementById('woof').addEventListener('click',()=>say(barks[Math.floor(Math.random()*barks.length)]));
+
+const cv=document.getElementById('snow'),cx=cv.getContext('2d');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let flakes=[],burst=0;
+const size=()=>{cv.width=cv.clientWidth;cv.height=cv.clientHeight;flakes=Array.from({length:Math.round(cv.width/9)},()=>mk(true))};
+const mk=r=>({x:Math.random()*cv.width,y:r?Math.random()*cv.height:-10,r:1+Math.random()*3,s:.4+Math.random()*1.2,d:Math.random()*6});
+const ro=new ResizeObserver(size);ro.observe(cv);
+const tick=()=>{cx.clearRect(0,0,cv.width,cv.height);cx.fillStyle='rgba(255,255,255,.8)';
+ if(burst>0){burst--;if(burst%2)flakes.push(mk(false))}
+ for(const f of flakes){f.y+=f.s*(burst?2:1);f.d+=.02;f.x+=Math.sin(f.d)*.5;
+  if(f.y>cv.height+5){Object.assign(f,mk(false))}
+  cx.beginPath();cx.arc(f.x,f.y,f.r,0,7);cx.fill()}
+ if(flakes.length>400)flakes.length=400;
+ requestAnimationFrame(tick)};
+if(!reduce)requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
